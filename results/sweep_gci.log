@@ -1,0 +1,11 @@
+
+=== G1_64  Ra=1e+06  N=64^2  E=4  procs=1  warm<-Ra1e6 ===
+  CONVERGED  wall=3s
+
+=== G2_128  Ra=1e+06  N=128^2  E=4  procs=6  warm<-Ra1e6 ===
+  CONVERGED  wall=18s
+
+=== G4_512  Ra=1e+06  N=512^2  E=4  procs=6  warm<-Ra1e6 ===
+  CONVERGED  wall=1299s
+
+Done: 3/3 cases.

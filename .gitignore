@@ -1,0 +1,18 @@
+# Generated OpenFOAM cases (regenerate with: python3 run_sweep.py)
+cases/
+
+# OpenFOAM run artifacts
+*.foam
+processor*/
+postProcessing/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.DS_Store
+
+# Claude Code harness
+.claude/

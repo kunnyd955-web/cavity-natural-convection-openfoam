@@ -1,0 +1,24 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1            # run from this directory
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+application=$(getApplication)
+
+runApplication blockMesh
+
+nProcs=$(getNumberOfProcessors)   # reads numberOfSubdomains from decomposeParDict
+
+if [ "$nProcs" -gt 1 ]; then
+    runApplication decomposePar
+    runParallel "$application"
+    runApplication reconstructPar -latestTime
+else
+    runApplication "$application"
+fi
+
+# Nu source: the wallHeatFlux functionObject (system/controlDict) already writes
+# postProcessing/wallHeatFlux/*/wallHeatFlux.dat at the converged time. The
+# standalone `postProcess -func wallHeatFlux` is NOT used: in OF10 post-mode it
+# cannot rebuild the compressible turbulence model and aborts.
+
+#------------------------------------------------------------------------------

@@ -1,0 +1,58 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  10
+    \\  /    A nd           |
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      physicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Boussinesq air, Pr = 0.711 fixed. De Vahl Davis similarity depends only on
+// (Ra, Pr): we hold a numerically healthy dT = 10 K (TH=305, TC=295; dT/T0=3.3%
+// << 10% so Boussinesq holds) and set mu per case so the target Ra is realised:
+//   nu = sqrt(g*beta*dT*L^3*Pr/Ra),  mu = rho0*nu,  alpha = nu/Pr.
+// (Fixing real air mu + shrinking dT, as in the prose spec, makes the enthalpy
+//  signal Cp*dT vanish under round-off and the solver diverges.)
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState Boussinesq;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       28.96;          // air
+    }
+    equationOfState
+    {
+        rho0            1.177;          // kg/m^3
+        T0              300;            // K
+        beta            3.33e-03;       // 1/K
+    }
+    thermodynamics
+    {
+        Cp              1005;           // J/(kg K)
+        Hf              0;
+    }
+    transport
+    {
+        mu              @MU@;           // Pa s, set per Ra by run_sweep.py
+        Pr              0.711;
+    }
+}
+
+// ************************************************************************* //

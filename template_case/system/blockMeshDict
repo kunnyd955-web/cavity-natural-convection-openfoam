@@ -1,0 +1,70 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  10
+    \\  /    A nd           |
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+convertToMeters 1;
+
+// L = 1 m square cavity, single cell in z (2D). @N@ cells per side,
+// two-sided hyperbolic-tanh-like clustering via simpleGrading @GR@.
+vertices
+(
+    (0 0 0)
+    (1 0 0)
+    (1 1 0)
+    (0 1 0)
+    (0 0 0.1)
+    (1 0 0.1)
+    (1 1 0.1)
+    (0 1 0.1)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (@N@ @N@ 1) simpleGrading ( @GR@ @GR@ 1 )
+);
+
+edges
+(
+);
+
+boundary
+(
+    leftWall                        // x = 0, hot
+    {
+        type wall;
+        faces ( (0 4 7 3) );
+    }
+    rightWall                       // x = 1, cold
+    {
+        type wall;
+        faces ( (1 2 6 5) );
+    }
+    bottomWall                      // y = 0, adiabatic
+    {
+        type wall;
+        faces ( (0 1 5 4) );
+    }
+    topWall                         // y = 1, adiabatic
+    {
+        type wall;
+        faces ( (3 7 6 2) );
+    }
+    frontAndBack
+    {
+        type empty;
+        faces ( (0 3 2 1) (4 5 6 7) );
+    }
+);
+
+// ************************************************************************* //

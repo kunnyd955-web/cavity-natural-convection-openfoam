@@ -1,0 +1,11 @@
+
+=== Ra1e3  Ra=1e+03  N=32^2  E=1  procs=1  cold ===
+  CONVERGED  wall=5s
+
+=== Ra1e4  Ra=1e+04  N=64^2  E=1  procs=1  warm<-Ra1e3 ===
+  CONVERGED  wall=11s
+
+=== Ra1e5  Ra=1e+05  N=128^2  E=2  procs=6  warm<-Ra1e4 ===
+  CONVERGED  wall=56s
+
+=== Ra1e6  Ra=1e+06  N=256^2  E=4  procs=6  warm<-Ra1e5 ===
