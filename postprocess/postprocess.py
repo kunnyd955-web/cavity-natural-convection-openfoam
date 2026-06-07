@@ -192,17 +192,30 @@ def make_figures(main_cases, allres):
     fig.tight_layout(); fig.savefig(RESULTS / "fig2_isotherms.png", dpi=160)
     plt.close(fig)
 
-    # 3. midline velocity profiles at top Ra ------------------------------
+    # 3. midline velocity profiles at top Ra + De Vahl Davis peak markers --
     alpha = json.load(open(CASES / top["name"] / "manifest.json"))["alpha"]
     vline = pv.Line((0.5, 0, ZMID), (0.5, 1, ZMID), resolution=400).sample(mesh)
     hline = pv.Line((0, 0.5, ZMID), (1, 0.5, ZMID), resolution=400).sample(mesh)
+    ref = REF.get(top["Ra"])
     fig, axs = plt.subplots(1, 2, figsize=(8, 4))
-    axs[0].plot(vline["U"][:, 0] / alpha, vline.points[:, 1])
+    axs[0].plot(vline["U"][:, 0] / alpha, vline.points[:, 1], label="present")
+    axs[0].plot(top["umax"], top["umax_y"], "b^", ms=7,
+                label=fr"present peak $u^*$={top['umax']:.1f}")
+    if ref:
+        axs[0].plot(ref[1], ref[2], "rs", mfc="none", ms=9,
+                    label=fr"De Vahl Davis $u^*$={ref[1]:.1f}")
     axs[0].set_xlabel(r"$u^* = uL/\alpha$"); axs[0].set_ylabel("y/L")
     axs[0].set_title(f"vertical mid-line (x=0.5), Ra={top['Ra']:.0e}")
-    axs[1].plot(hline.points[:, 0], hline["U"][:, 1] / alpha)
+    axs[0].legend(fontsize=8, loc="lower left")
+    axs[1].plot(hline.points[:, 0], hline["U"][:, 1] / alpha, label="present")
+    axs[1].plot(top["vmax_x"], top["vmax"], "b^", ms=7,
+                label=fr"present peak $v^*$={top['vmax']:.1f}")
+    if ref:
+        axs[1].plot(ref[4], ref[3], "rs", mfc="none", ms=9,
+                    label=fr"De Vahl Davis $v^*$={ref[3]:.1f}")
     axs[1].set_xlabel("x/L"); axs[1].set_ylabel(r"$v^* = vL/\alpha$")
     axs[1].set_title("horizontal mid-line (y=0.5)")
+    axs[1].legend(fontsize=8, loc="upper right")
     for a in axs:
         a.grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(RESULTS / "fig3_midline_velocity.png", dpi=160)
